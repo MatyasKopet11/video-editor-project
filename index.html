@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipForge — jednoduchý video editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">▶</span><span>ClipForge</span></div>
+    <div class="top-actions">
+      <span class="status" id="status">Připraveno</span>
+      <button id="exportBtn" class="primary" disabled>Exportovat klip</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="preview-panel">
+      <div class="section-heading"><h1>Náhled</h1><span id="fileName">Žádné video</span></div>
+      <div class="preview-wrap">
+        <video id="video" playsinline></video>
+        <div id="emptyState" class="empty-state">
+          <div class="upload-icon">↑</div>
+          <strong>Začni přidáním videa</strong>
+          <span>Přetáhni soubor sem nebo ho vyber z počítače.</span>
+          <label class="file-button">Vybrat video<input id="fileInput" type="file" accept="video/*"></label>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="playBtn" disabled>▶ Přehrát</button>
+        <span id="currentTime">00:00.0</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Pozice videa">
+        <span id="duration">00:00.0</span>
+      </div>
+    </section>
+
+    <aside class="tools-panel">
+      <div class="section-heading"><h2>Projekt</h2></div>
+      <label class="upload-row">＋ Přidat video<input id="fileInput2" type="file" accept="video/*"></label>
+      <div class="tool-card">
+        <h3>Oříznutí klipu</h3>
+        <p>Vyber začátek a konec části, kterou chceš exportovat.</p>
+        <label for="startRange">Začátek <strong id="startLabel">00:00.0</strong></label>
+        <input id="startRange" type="range" min="0" max="1000" value="0" disabled>
+        <label for="endRange">Konec <strong id="endLabel">00:00.0</strong></label>
+        <input id="endRange" type="range" min="0" max="1000" value="1000" disabled>
+        <button id="previewTrimBtn" class="secondary" disabled>Přehrát výběr</button>
+      </div>
+      <div class="tool-card tips">
+        <h3>Jak to funguje</h3>
+        <ul>
+          <li>Video zůstává ve tvém zařízení.</li>
+          <li>Vyber začátek a konec klipu.</li>
+          <li>Export probíhá při přehrávání výběru.</li>
+        </ul>
+        <small>Export používá MediaRecorder. Podpora formátů závisí na prohlížeči.</small>
+      </div>
+    </aside>
+
+    <section class="timeline-panel">
+      <div class="section-heading"><h2>Časová osa</h2><span id="timelineInfo">Zatím žádný klip</span></div>
+      <div class="timeline-track">
+        <div class="track-label">VIDEO 1</div>
+        <div class="track-content">
+          <div class="clip" id="clip"><span id="clipText">Importuj video pro zobrazení klipu</span></div>
+        </div>
+      </div>
+      <div class="timeline-scale"><span>00:00</span><span id="scaleEnd">00:00</span></div>
+    </section>
+  </main>
+  <footer>ClipForge · jednoduchý editor běžící přímo v prohlížeči</footer>
+  <script src="app.js"></script>
+</body>
+</html>
